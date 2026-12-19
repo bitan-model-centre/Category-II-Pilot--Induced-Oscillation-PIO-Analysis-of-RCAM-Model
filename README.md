@@ -16,7 +16,12 @@ Modern aircraft rely on low-delay onboard autopilots and Stability Augmentation 
 | :--- | :--- |
 | `main.m` | Runs all 7 nonlinear PIO analysis campaigns, extracts steady-state peak-to-peak metrics ($t \ge 20\text{ s}$), and generates Figures 1–3. |
 | `rcam_trim.m` | Trims the aircraft using sequential Nelder–Mead (`fminsearch`), linearizes via central finite differences, closes autopilot loops, and computes `Kp_lin_roll` / `Kp_lin_pitch`. |
+| `rcam.m` | Implements the 12-state nonlinear 6-DOF RCAM equations of motion (aerodynamics, propulsion, gravity, and kinematics). |
 | `reference_commands.m` | Defines baseline flight conditions, doublet timings, wind flags, and engine failure parameters. |
+| `gravity.m` | Computes local gravitational acceleration ($g_0$) using the WGS84 ellipsoidal Earth model. |
+| `density.m` | Computes ambient air density ($\rho_0$) using the International Standard Atmosphere (ISA) troposphere model. |
+| `geodetic_coord.m` | Handles geodetic coordinate transformations (latitude, longitude, altitude) relative to the Earth model. |
+| `air_calc.m` | Computes aerodynamic air-data parameters (such as airspeed, angle of attack, sideslip, and dynamic pressure). |
 | `RCAM.slx` | Nonlinear 12-state Simulink model with hydraulic actuators, rate limiters, Dryden turbulence forming filters, and isolated pilot transport delays. |
 
 ## Analysis Campaigns (`main.m`)
